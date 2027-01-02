@@ -5,7 +5,7 @@ compatibility_date = "2026-12-01"
 [vars]
 REPO = "ftulabs/ctas-preview"
 LLM_URL = "https://swarm.ftds.online/api/chat/completions"
-LLM_MODEL = "Qwen3.8-27B"
+LLM_MODEL = "Qwen4-35B-A3B"
 ORIGINS = "https://ctas.ftu.edu.vn"
 NOTIFY_EMAIL = "baongoc3092005@gmail.com"
 FB_SINCE = "2026-12-15"
