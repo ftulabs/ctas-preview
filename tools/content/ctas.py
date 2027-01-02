@@ -11,12 +11,13 @@ PEOPLE = os.path.join(ROOT, 'assets/people.js')
 POSTS = os.path.join(ROOT, 'assets/news/data.js')
 BODY = os.path.join(ROOT, 'assets/news/body')
 
-UNITS = {
-    'qt': 'Khoa Khoa học tính toán và định lượng',
-    'cs': 'Khoa Khoa học máy tính',
-    'dsai': 'Khoa Khoa học dữ liệu và Trí tuệ nhân tạo',
-    'ln': 'Khoa Công nghệ liên ngành',
-}
+def _units():
+    """Tên khoa lấy từ khoa-data.js, vì trang quản trị có thể thêm hoặc đổi tên khoa."""
+    s = open(os.path.join(ROOT, 'assets/khoa-data.js'), encoding='utf-8').read()
+    return {k: v['name'][0] for k, v in json.loads(s[s.index('{'):s.rindex('}') + 1]).items()}
+
+
+UNITS = _units()
 CATS = ['Thông báo', 'Thành tích', 'Sự kiện', 'Nghiên cứu', 'Đào tạo', 'Doanh nghiệp', 'Giảng viên']
 TITLES = {'GS', 'PGS', 'TS', 'ThS', 'CN', 'GVC', 'NCS'}
 LIST_KEYS = ['interests', 'projects', 'awards', 'courses']
@@ -243,8 +244,9 @@ def check_post(p, strict=False):
             err(f'd phải là {dt.strftime("%d.%m.%Y")} cho iso={p["iso"]}')
     except ValueError:
         err('iso phải dạng YYYY-MM-DD')
-    if p.get('c') not in CATS:
-        err(f'c phải là một trong {CATS}')
+    # Trang quản trị cho phép tạo danh mục mới, nên chỉ kiểm tra có tên hợp lệ
+    if not isinstance(p.get('c'), str) or not 0 < len(p['c'].strip()) <= 40:
+        err('c (danh mục) phải có tên, tối đa 40 ký tự')
     if len(p.get('ex', '')) > 300:
         err('ex quá dài (tối đa 220 ký tự cho bài mới)')
     for k in ('cover', 'th'):

@@ -333,3 +333,7 @@ section+section::before{content:"";position:absolute;top:0;left:50%;transform:tr
 .nav-r{flex-shrink:0}
 
 .org-staff span{white-space:nowrap}
+/* Khối bị ẩn từ trang quản trị */
+[data-an]{display:none!important}
+/* Dải thông báo đầu trang */
+.ct-note{background:#B3151B;color:#fff;text-align:center;padding:9px 16px;font:600 14px/1.45 'Open Sans',sans-serif;position:relative;z-index:61}.ct-note a{color:inherit;text-decoration:underline;text-underline-offset:3px}

@@ -96,7 +96,7 @@ Khi sửa file dữ liệu, phải cập nhật tham số `?v=` trong tất cả
 | `id` | Bài mới: `nYYYYMMDDxx`, ví dụ `n2026120601`. `add-post` tự tạo. |
 | `iso` / `d` | `2026-12-06` / `06.12.2026`, phải cùng một ngày. |
 | `t` / `te` | Tiêu đề tiếng Việt / tiếng Anh, tối đa 150 ký tự, viết hoa chữ đầu câu, **không viết HOA toàn bộ**. |
-| `c` | Một trong: `Thông báo`, `Thành tích`, `Sự kiện`, `Nghiên cứu`, `Đào tạo`, `Doanh nghiệp`, `Giảng viên`. |
+| `c` | Một trong: `Thông báo`, `Thành tích`, `Sự kiện`, `Nghiên cứu`, `Đào tạo`, `Doanh nghiệp`, `Giảng viên`, `Tuyển dụng`, hoặc danh mục đã tạo ở trang quản trị. |
 | `cover` | `assets/news/<id>/01.jpg`, cạnh dài tối đa 1600px. |
 | `th` | `assets/news/thumb/<id>.jpg`, **560×448**. |
 | `ex` / `pe` | Tóm tắt tiếng Việt (tối đa 220 ký tự) / tiếng Anh (1–2 câu). |

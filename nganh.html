@@ -107,7 +107,7 @@ nav.gh{position:sticky;top:0;z-index:50;background:rgba(255,254,244,.92);backdro
 @media(max-width:1000px){.gh .menu{display:none}}@media(max-width:640px){.gh .nav-r>a{display:none}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/extra.css?v=20261126f">
+<link rel="stylesheet" href="assets/extra.css?v=202701021500">
 <link rel="stylesheet" href="assets/style2.css?v=20261117c">
 </head>
 <body>
@@ -157,7 +157,7 @@ nav.gh{position:sticky;top:0;z-index:50;background:rgba(255,254,244,.92);backdro
 <script src="assets/programs.js?v=202612241200"></script>
 <script>
 const root=document.documentElement;root.dataset.theme=localStorage.getItem('ctas-theme2')||'light';
-const M=window.PROGRAMS;
+const M=window.PROGRAMS,KEYS=Object.keys(M).filter(k=>!M[k].dept);
 
 history.scrollRestoration='manual';scrollTo(0,0);
 const EN=window.PROGRAMS_EN;
@@ -170,18 +170,18 @@ const COVER={cs:'1518770660439-4636190af475',ds:'1551288049-bebda4e38f71',ai:'16
 const T=E?{back:'← Back to home',khoa:'Managing department',prog:'Program',unit:'Unit',unitv:'College of Technology and Applied Sciences - FTU',agenda:'Contents',agh:'What you will <em>learn</em>',agp:'Five stages from foundations to application and future pathways.',stage:'Stage',loopT:'The innovation loop',loopP:'Computer Science, Data Science and AI form one loop - each major hands value to the next.',next:'Next major: ',home:'Programs overview',note:'Stage content is an introductory overview; see the official curriculum for course details.'}
 :{back:'← Về trang chủ',khoa:'Khoa quản lý',prog:'Chương trình',unit:'Đơn vị',unitv:'Trường Công nghệ và Khoa học ứng dụng - ĐH Ngoại thương',agenda:'Nội dung',agh:'Bạn sẽ <em>học</em> gì',agp:'Năm chặng từ nền tảng đến ứng dụng và định hướng phát triển.',stage:'Chặng',loopT:'Vòng lặp đổi mới',loopP:'Khoa học máy tính, Khoa học dữ liệu và Trí tuệ nhân tạo tạo thành một vòng lặp - mỗi ngành trao giá trị cho ngành tiếp theo.',next:'Ngành tiếp theo: ',home:'Tổng quan các ngành',note:'Nội dung các chặng mang tính giới thiệu định hướng; chi tiết học phần theo chương trình đào tạo chính thức của Nhà trường.'};
 let key=new URLSearchParams(location.search).get('m');if(key==='qt'){location.replace('khoa.html?k=qt&lang='+LANG)}
-if(!['cs','ds','ai'].includes(key))key='cs';const m=M[key];
+if(!KEYS.includes(key))key=KEYS[0];const m=M[key];
 document.title=m.name+' - CTAS';document.getElementById('back').textContent=T.back;document.getElementById('note').textContent=T.note;
-document.getElementById('tabs').innerHTML=['cs','ds','ai'].map(k=>`<a href="?m=${k}&lang=${LANG}" class="${k===key?'on':''}">${M[k].short}</a>`).join('');
+document.getElementById('tabs').innerHTML=KEYS.map(k=>`<a href="?m=${k}&lang=${LANG}" class="${k===key?'on':''}">${M[k].short}</a>`).join('');
 const lb=document.getElementById('langBtn');lb.onclick=()=>{const q=new URLSearchParams(location.search);q.set('lang',E?'vi':'en');localStorage.setItem('ctas-lang',q.get('lang'));location.search=q};
 const th=document.getElementById('themeBtn');const st=()=>th.textContent=root.dataset.theme==='dark'?'☀︎':'☾';st();th.onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('ctas-theme2',root.dataset.theme);st()};
 const N=m.st.length+3,pad=i=>String(i).padStart(2,'0'),no=i=>`<span class="no">${pad(i)} / ${pad(N)}</span>`;
 const body=m.st;
 let h=`<section class="sl cover" id="s1"><span class="tg">${m.khoa}</span><div class="tx"><h1>${m.name}</h1><p>${m.intro}</p>
-<div class="meta"><div><small>${T.prog}</small><b>${m.prog}</b></div>${m.code?`<div><small>${E?'Major code':'Mã ngành'}</small><b>${m.code}</b></div>`:''}<div><small>${T.unit}</small><b>${T.unitv}</b></div></div></div><div class="img"><img src="${U(COVER[key])}" alt=""></div>${no(1)}</section>`;
+<div class="meta"><div><small>${T.prog}</small><b>${m.prog}</b></div>${m.code?`<div><small>${E?'Major code':'Mã ngành'}</small><b>${m.code}</b></div>`:''}<div><small>${T.unit}</small><b>${T.unitv}</b></div></div></div><div class="img"><img src="${m.cover||U(COVER[key]||COVER.cs)}" alt=""></div>${no(1)}</section>`;
 h+=`<section class="sl agenda" id="s2"><span class="tg">${T.agenda}</span><div><h2>${T.agh}</h2><p style="margin-top:18px">${T.agp}</p></div><div class="ag-list">${m.st.map((s,i)=>`<a href="#s${i+3}"><i>${pad(i+1)}</i>${s.h}<span>${s.t}</span></a>`).join('')}</div>${no(2)}</section>`;
-body.forEach((s,i)=>{h+=`<section class="sl ct ${i%2?'rev':''}" id="s${i+3}"><span class="tg">${T.stage} ${pad(i+1)}, ${s.t}</span><span class="big">${pad(i+1)}</span><div class="tx"><h2>${s.h}</h2><p>${s.p}</p>${s.l.length?`<div class="chips">${s.l.map(x=>`<span>${x}</span>`).join('')}</div>`:''}</div><div class="img"><img src="${U(IMG[s.k]||COVER[key])}" alt="" loading="lazy"><span class="cap">${s.t}</span></div>${no(i+3)}</section>`});
-h+=`<section class="sl cover" id="s${N}" style="aspect-ratio:auto"><span class="tg">${T.khoa}</span><div class="tx" style="padding-top:80px"><h2>${m.khoa}</h2><p>${E?'Learn more about the department, its lecturers and academic activities.':'Tìm hiểu chức năng, nhiệm vụ và đội ngũ giảng viên của khoa.'}</p><div class="cta"><a class="btn" href="khoa.html?k=${key==='cs'?'cs':'dsai'}&lang=${LANG}">${E?'Department profile':'Giới thiệu khoa'}</a><a class="btn ghost" href="mailto:ctas@ftu.edu.vn">ctas@ftu.edu.vn</a></div></div><div class="img"><img src="${U('1523240795612-9a054b0db644')}" alt="" loading="lazy"></div>${no(N)}</section>`;
+body.forEach((s,i)=>{h+=`<section class="sl ct ${i%2?'rev':''}" id="s${i+3}"><span class="tg">${T.stage} ${pad(i+1)}, ${s.t}</span><span class="big">${pad(i+1)}</span><div class="tx"><h2>${s.h}</h2><p>${s.p}</p>${s.l.length?`<div class="chips">${s.l.map(x=>`<span>${x}</span>`).join('')}</div>`:''}</div><div class="img"><img src="${s.img||U(IMG[s.k]||COVER[key]||COVER.cs)}" alt="" loading="lazy"><span class="cap">${s.t}</span></div>${no(i+3)}</section>`});
+h+=`<section class="sl cover" id="s${N}" style="aspect-ratio:auto"><span class="tg">${T.khoa}</span><div class="tx" style="padding-top:80px"><h2>${m.khoa}</h2><p>${E?'Learn more about the department, its lecturers and academic activities.':'Tìm hiểu chức năng, nhiệm vụ và đội ngũ giảng viên của khoa.'}</p><div class="cta"><a class="btn" href="khoa.html?k=${m.kh||(key==='cs'?'cs':'dsai')}&lang=${LANG}">${E?'Department profile':'Giới thiệu khoa'}</a><a class="btn ghost" href="mailto:ctas@ftu.edu.vn">ctas@ftu.edu.vn</a></div></div><div class="img"><img src="${U('1523240795612-9a054b0db644')}" alt="" loading="lazy"></div>${no(N)}</section>`;
 document.getElementById('deck').innerHTML=h;
 addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp','PageDown','PageUp'].includes(e.key))return;const S=[...document.querySelectorAll('.sl')];const y=scrollY+100;let i=S.findIndex(s=>s.offsetTop+s.offsetHeight/2>y);if(i<0)i=S.length-1;const d=e.key==='ArrowDown'||e.key==='PageDown'?1:-1;const t=S[Math.max(0,Math.min(S.length-1,i+d))];if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}});
 </script>

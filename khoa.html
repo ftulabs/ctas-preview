@@ -122,7 +122,7 @@ nav.gh{position:sticky;top:0;z-index:50;background:rgba(255,254,244,.92);backdro
 @media(max-width:1000px){.gh .menu{display:none}}@media(max-width:640px){.gh .nav-r>a{display:none}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/extra.css?v=20261126f">
+<link rel="stylesheet" href="assets/extra.css?v=202701021500">
 <link rel="stylesheet" href="assets/style2.css?v=20261117c">
 </head>
 <body>
@@ -169,7 +169,7 @@ nav.gh{position:sticky;top:0;z-index:50;background:rgba(255,254,244,.92);backdro
 <main id="app"></main>
 <footer class="sf"><div class="sf-in"><div class="talk"><h2>LET'S TALK</h2><a href="mailto:ctas@ftu.edu.vn" class="round">Liên hệ</a></div><div class="foot-grid"><div class="f-brand"><a href="index.html" class="f-logo f-ctas"><img class="ctas-logo ctas-logo-ft" src="assets/logo/ctas-color/ctas-logo-160.png" alt="CTAS" width="160" height="56"><img class="logo-b logo-b-ft" src="assets/logo/ctas-mono/ctas-b2-white-160.png" alt="" width="190" height="60"><span><small>Trường Công nghệ<br>và Khoa học ứng dụng</small></span></a><p>Đơn vị thành viên của Trường Đại học Ngoại thương</p><p class="f-meta">91 Chùa Láng, Đống Đa, Hà Nội<br><a href="mailto:ctas@ftu.edu.vn">ctas@ftu.edu.vn</a></p></div><div><h5>Giới thiệu</h5><a href="gioi-thieu.html">Lịch sử, sứ mạng, tầm nhìn</a><a href="co-cau.html">Cơ cấu tổ chức</a><a href="tin-tuc.html">Tin tức</a><a href="khong-gian.html">Không gian học tập &amp; nghiên cứu</a></div><div><h5>Đào tạo</h5><a href="dao-tao.html">Tổng quan đào tạo</a><a href="nganh.html?m=cs">Khoa học máy tính và Phân tích dữ liệu trong Kinh tế Kinh doanh</a><a href="nganh.html?m=ds">Khoa học dữ liệu cho đổi mới sáng tạo trong kinh tế và kinh doanh</a><a href="nganh.html?m=ai">Trí tuệ nhân tạo cho đổi mới sáng tạo trong kinh tế và kinh doanh</a><a href="dinh-huong.html">Định hướng phát triển</a></div><div><h5>Nghiên cứu</h5><a href="lms.html">FTU LMS</a><a href="ftullm.html">FTULLM Assistant</a><a href="cloud.html">FTU Cloud</a><a href="techlab.html">FTU Techlab</a><a href="hoi-thao.html">Hội thảo khoa học 2026</a><a href="du-an-sinh-vien.html">Dự án sinh viên</a><a href="tuyen-dung.html">Tuyển dụng</a></div><div><h5>Liên kết</h5><a href="https://ftu.edu.vn" target="_blank" rel="noopener">Trường Đại học Ngoại thương</a><a href="https://ftds.online" target="_blank" rel="noopener">Hệ thống học tập LMS</a><a href="https://cloud.ftds.online" target="_blank" rel="noopener">FTU Cloud</a><a href="https://ftulabs.github.io" target="_blank" rel="noopener">FTU Labs</a></div></div><div class="copy"><span>© 2026 Trường Công nghệ và Khoa học ứng dụng, Trường Đại học Ngoại thương</span><span>Nexus of Excellence</span></div></div></footer>
 <script src="assets/programs.js?v=202612241200"></script>
-<script src="assets/khoa-data.js?v=202701020015"></script>
+<script src="assets/khoa-data.js?v=202701021500"></script>
 <script src="assets/people.js?v=202701020015"></script>
 <script>
 const root=document.documentElement;
@@ -179,11 +179,11 @@ const E=LANG==='en';const t=(vi,en)=>E&&en?en:vi;
 const SRC='bai-viet.html?id=';
 const pslug=n=>String(n).replace(/^(GS|PGS|TS|ThS|Th\.S|CN|GVC|NCS|[.,\s])+/g,'').trim().replace(/đ/g,'d').replace(/Đ/g,'D').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const P=window.PROGRAMS,PE=window.PROGRAMS_EN||{};
-const MAJ={};for(const m of['cs','ds','ai'])MAJ[m]=[t(P[m].name,(PE[m]||{}).name||P[m].name),'nganh.html?m='+m];
+const MAJ={};for(const m of Object.keys(P).filter(x=>!P[x].dept))MAJ[m]=[t(P[m].name,(PE[m]||{}).name||P[m].name),'nganh.html?m='+m];
 const DR=window.DEPARTMENTS;
 const D={};for(const k in DR){const r=DR[k];D[k]={
   name:t(...r.name),short:t(...r.short),lead:t(...r.lead),
-  serve:r.serve,
+  serve:r.serve.filter(m=>MAJ[m]),img:r.img,
   rel:Object.fromEntries(Object.entries(r.rel||{}).map(([m,v])=>[m,t(...v)])),
   facts:r.facts.map(f=>[f[0],t(...f[1])]),
   people:r.people.map(p=>[p[0],Array.isArray(p[1])?t(...p[1]):p[1],t(...p[2]),p[3]]),
@@ -200,7 +200,7 @@ const NV=(dc)=>[
  ...(dc?[]:[[t('Sinh viên','Students'),t('Tư vấn chuyên môn, lộ trình học tập, hướng nghiệp.','Advising on field, study path and careers.')]]),
  [t('Chất lượng','Quality'),t('Khảo thí, kiểm định và cải tiến chất lượng.','Assessment, accreditation and improvement.')],
  [t('Truyền thông','Outreach'),t('Tư vấn tuyển sinh, giới thiệu ngành và chương trình.','Admissions and promoting programmes.')]];
-for(const x in D){const dc=x==='qt';D[x].fn=dc?FN_DC:FN_NG;D[x].duties=NV(dc);D[x].units=[];D[x].acts=[];D[x].facts=D[x].facts.filter(f=>!/^\d{2,3}$/.test(f[0])||/^20\d\d$/.test(f[0]));D[x].people.forEach(p=>{if(/Bộ môn|Head of Informatics/.test(p[1]))p[1]=''})}
+for(const x in D){const dc=x==='qt';D[x].fn=dc?FN_DC:FN_NG;D[x].duties=DR[x].duties?DR[x].duties.map(v=>[t(...v[0]),t(...v[1])]):NV(dc);D[x].units=[];D[x].acts=[];D[x].facts=D[x].facts.filter(f=>!/^\d{2,3}$/.test(f[0])||/^20\d\d$/.test(f[0]));D[x].people.forEach(p=>{if(/Bộ môn|Head of Informatics/.test(p[1]))p[1]=''})}
 const TX=E?{map:'Department ↔ Majors',click:'Click a major to see how the department supports it',open:'Open major page',about:'Functions & duties',units:'Divisions',people:'Lecturers',all:'All',courses:'Courses taught',acts:'Academic activities',contact:'Contact the department',upd:'Content coming soon.',src:'Staff list updated November 2026.',back:'← Home',read:'Read',more:'More'}
 :{map:'Khoa ↔ Ngành',click:'Bấm vào một ngành để xem khoa hỗ trợ ngành đó thế nào',open:'Mở trang ngành',about:'Chức năng - nhiệm vụ',units:'Bộ môn',people:'Đội ngũ giảng viên',all:'Tất cả',courses:'Học phần phụ trách',acts:'Hoạt động học thuật',contact:'Liên hệ khoa',upd:'Nội dung đang được cập nhật.',src:'Danh sách giảng viên cập nhật tháng 11/2026.',back:'← Trang chủ',read:'Đọc',more:'Xem thêm'};
 const k=D[new URLSearchParams(location.search).get('k')]?new URLSearchParams(location.search).get('k'):'qt',d=D[k];
@@ -216,7 +216,7 @@ app.innerHTML=`
 <div class="c hero">
  <div><div class="eyebrow">${t('Giới thiệu khoa','Department profile')}</div><h1>${d.name}</h1><p class="lead">${d.lead}</p>
  <div class="facts">${d.facts.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div></div>
- <div class="map"><img src="assets/photos/${PH[k]}.jpg" alt="${d.name}"><div class="panel" id="panel">${d.serve.length?`<h4>${TX.map}</h4><ul>${d.serve.map(m=>`<li><a class="node" data-m="${m}" href="${MAJ[m][1]}&lang=${LANG}">${MAJ[m][0]}</a></li>`).join('')}</ul><p id="rel"></p>`:`<p>${TX.upd}</p>`}</div></div>
+ <div class="map"><img src="${d.img||'assets/photos/'+(PH[k]||'giang-vien-ctdt')+'.jpg'}" alt="${d.name}"><div class="panel" id="panel">${d.serve.length?`<h4>${TX.map}</h4><ul>${d.serve.map(m=>`<li><a class="node" data-m="${m}" href="${MAJ[m][1]}&lang=${LANG}">${MAJ[m][0]}</a></li>`).join('')}</ul><p id="rel"></p>`:`<p>${TX.upd}</p>`}</div></div>
 </div>
 <section><div class="c grid2">
  <div><div class="eyebrow">${TX.about}</div><h2>${d.name}</h2></div>
